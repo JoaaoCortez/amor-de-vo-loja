@@ -15,6 +15,7 @@ create table if not exists public.products (
   payment_terms text not null default '',
   stock integer not null default 0 check (stock >= 0),
   image_url text not null default '',
+  image_urls text[] not null default '{}',
   is_published boolean not null default true,
   sort_order integer not null default 0,
   created_at timestamptz not null default now(),
@@ -25,6 +26,7 @@ create index if not exists products_public_order_idx
   on public.products (is_published, sort_order, created_at desc);
 
 alter table public.products add column if not exists payment_terms text not null default '';
+alter table public.products add column if not exists image_urls text[] not null default '{}';
 
 create or replace function public.set_product_updated_at()
 returns trigger language plpgsql set search_path = public

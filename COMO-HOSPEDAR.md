@@ -6,7 +6,7 @@ O site tem uma vitrine pública e uma área privada de gestão. O GitHub guarda 
 
 1. Crie um projeto Supabase.
 2. No painel do projeto, abra **SQL Editor**, cole o conteúdo de `supabase/schema.sql` e execute. Isso cria as tabelas, o bucket público de imagens e as regras que deixam o público ler apenas produtos publicados e administradores editar o catálogo.
-3. Em **Authentication > Users**, crie o usuário que administrará a loja e confirme o e-mail.
+3. Em **Authentication > Users**, crie o usuário que administrará a loja.
 4. Copie o UUID desse usuário e execute no SQL Editor, trocando o valor:
 
    ```sql
@@ -37,6 +37,11 @@ Abra `https://SEU-ENDERECO/admin/` e entre com o e-mail e senha criados no Supab
 - Quantidade igual a zero: aparece como indisponível e sem botão de compra.
 - Produto oculto: não aparece na vitrine.
 - Preço ou condições em branco: não são exibidos ao público.
+- Selecione várias fotos no campo de imagens; a primeira será a capa. Na vitrine, o cliente pode alternar pelas miniaturas e setas.
+
+## Atualização para múltiplas fotos
+
+Para um banco já configurado, execute uma vez o conteúdo de `supabase/add-multiple-product-photos.sql` no SQL Editor. Depois publique os arquivos atualizados do site no GitHub.
 
 ## Observações
 

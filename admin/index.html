@@ -25,7 +25,7 @@
             <div class="form-row"><label>Categoria<input name="category" value="Bolsas" maxlength="60"></label><label>Preço (opcional)<input name="price" type="number" min="0" step="0.01" placeholder="Deixe em branco para consultar"></label></div>
             <label>Condições de pagamento (opcional)<input name="payment_terms" maxlength="160" placeholder="Ex.: Pix ou cartão em até 3x"></label>
             <div class="form-row"><label>Quantidade em estoque<input name="stock" type="number" min="0" step="1" value="1" required></label><label>Ordem na vitrine<input name="sort_order" type="number" step="1" value="0"></label></div>
-            <label class="file-label">Foto do produto<input name="image" type="file" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP · até 5 MB</small></label>
+            <label class="file-label">Fotos do produto<input name="image" type="file" accept="image/jpeg,image/png,image/webp" multiple><small>Selecione vários ângulos · JPG, PNG ou WebP · até 5 MB cada</small><small id="existing-photos"></small></label>
             <label class="check-label"><input name="is_published" type="checkbox" checked> Mostrar na vitrine</label>
             <button class="admin-button" type="submit">Salvar produto</button><p id="save-message" class="form-message" role="status"></p>
           </form>
