@@ -1,4 +1,4 @@
-import { getSupabase, escapeHtml, formatPrice, whatsappLink } from './supabase-client.js';
+import { getSupabase, escapeHtml, whatsappLink } from './supabase-client.js';
 
 const seedProducts = [
   { name: 'Bolsa transversal estampada', category: 'Bolsa artesanal', description: 'Estampa colorida, alça transversal e acabamento artesanal.', image: '../imagens/bolsa1.png' },
@@ -26,10 +26,9 @@ if (list) {
       const name = escapeHtml(product.name);
       const description = escapeHtml(product.description || 'Peça artesanal feita com carinho. Consulte detalhes com a artesã.');
       const category = escapeHtml(product.category || 'Peça artesanal');
-      const price = product.price ?? null;
       return `<article class="shop-card">
         <div class="shop-gallery"><div class="shop-photo" data-product-index="${index}"><img class="gallery-main" src="${escapeHtml(images[0])}" alt="${name} — foto 1 de ${images.length}" loading="lazy"><span class="status ${available ? 'status-check' : 'status-unavailable'}">${available ? 'Consulte disponibilidade' : 'Indisponível no momento'}</span>${images.length > 1 ? `<button class="gallery-arrow gallery-prev" type="button" aria-label="Foto anterior">‹</button><button class="gallery-arrow gallery-next" type="button" aria-label="Próxima foto">›</button><span class="gallery-count">1 / ${images.length}</span><div class="gallery-thumbs">${images.map((url, photoIndex) => `<button type="button" class="gallery-thumb${photoIndex === 0 ? ' active' : ''}" data-photo-index="${photoIndex}" aria-label="Ver foto ${photoIndex + 1}"><img src="${escapeHtml(url)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}</div></div>
-        <div class="shop-details"><p class="item-label">${category} · ${String(index + 1).padStart(2, '0')}</p><h2>${name}</h2><p>${description}</p><p class="product-consult-note">Consulte medidas, cores e prazo de encomenda.</p><div class="shop-price">${price === null ? 'Preço sob consulta' : formatPrice(price)}</div>${product.payment_terms ? `<p class="payment-terms">${escapeHtml(product.payment_terms)}</p>` : ''}${available ? `<a class="shop-button" href="${whatsappLink(product.name)}" target="_blank" rel="noopener">Consultar no WhatsApp <span>↗</span></a>` : '<span class="shop-button disabled" aria-disabled="true">Indisponível</span>'}</div>
+        <div class="shop-details"><p class="item-label">${category} · ${String(index + 1).padStart(2, '0')}</p><h2>${name}</h2><p>${description}</p><p class="product-consult-note">Consulte medidas, cores e prazo de encomenda.</p><div class="shop-price">Preço sob consulta</div>${product.payment_terms ? `<p class="payment-terms">${escapeHtml(product.payment_terms)}</p>` : ''}${available ? `<a class="shop-button" href="${whatsappLink(product.name)}" target="_blank" rel="noopener">Consultar no WhatsApp <span>↗</span></a>` : '<span class="shop-button disabled" aria-disabled="true">Indisponível</span>'}</div>
       </article>`;
     }).join('');
     list.querySelectorAll('.shop-photo[data-product-index]').forEach((gallery) => {
@@ -64,7 +63,7 @@ if (list) {
         .eq('is_published', true)
         .order('sort_order', { ascending: true }).order('created_at', { ascending: false });
       if (error) throw error;
-      if (data?.length) renderProducts(data);
+      if (data?.length) renderProducts([...seedProducts, ...data]);
     }
   } catch (error) {
     console.error('Não foi possível atualizar o catálogo; exibindo a vitrine pública.', error);
